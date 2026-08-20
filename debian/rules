@@ -6,7 +6,7 @@ export PYBUILD_NAME=uncalled_for
 	dh $@ --with python3 --buildsystem=pybuild
 
 override_dh_auto_configure:
-	sed -i 's/dynamic = \["version"\]/version = "0.3.2"/' pyproject.toml
+	sed -i 's/dynamic = \["version"\]/version = "0.4.0"/' pyproject.toml
 	sed -i 's/requires = \["hatchling", "hatch-vcs"\]/requires = ["hatchling"]/' pyproject.toml
 	sed -i '/\[tool\.hatch\.version\]/,/^$$/d' pyproject.toml
 	dh_auto_configure
