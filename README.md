@@ -6,8 +6,11 @@ Declare what your function needs as parameter defaults. They show up resolved
 when the function runs. No ceremony, no container, no configuration.
 
 ```python
+from contextlib import asynccontextmanager
+
 from uncalled_for import Depends
 
+@asynccontextmanager
 async def get_db():
     db = await connect()
     try:
@@ -23,10 +26,38 @@ async def handle_request(db: Connection = Depends(get_db)):
 
 - **Zero dependencies** — standard library only
 - **Async-native** — built on `AsyncExitStack` and `ContextVar`
-- **Context manager lifecycle** — sync and async generators get proper cleanup
+- **Context manager lifecycle** — a factory that returns a sync or async context
+  manager, such as one decorated with `@contextmanager` or `@asynccontextmanager`,
+  gets its cleanup when the call finishes
 - **Nested dependencies** — dependencies can depend on other dependencies
 - **Caching** — each dependency resolves once per call, even if referenced multiple times
 - **Call arguments** — a factory can reference the arguments of the call it serves
+
+## Annotated dependencies
+
+`Depends`, `Shared` and `CallArgument` also work as `Annotated` metadata, so
+you can name a dependency once and reuse it:
+
+```python
+DB = Annotated[Connection, Depends(get_db)]
+
+async def handle_request(db: DB):
+    await db.execute("SELECT 1")
+```
+
+This resolves like `db: Connection = Depends(get_db)`, but to Python `db` is
+still a required parameter. A custom dependency supplies a value from metadata
+only if it subclasses `Provider`; other dependencies there wrap the call.
+
+When something else calls the function with type-checked arguments, such as a
+task queue that schedules it, default the parameter to `Provided` so those
+callers can leave it out:
+
+```python
+async def handle_request(db: DB = Provided): ...
+```
+
+A `type` alias works the same way: `type DB = Annotated[Connection, Depends(get_db)]`.
 
 ## Call arguments
 
@@ -52,6 +83,11 @@ reference sees the same value the outer function receives, whether the caller
 passed it or another dependency on the outer signature produced it.
 `CallArgument(optional=True)` yields `None` when the outer function has no
 such argument. References that form a cycle raise `CycleError`.
+
+When the outer function doesn't declare the parameter,
+`without_dependencies` adds it to the wrapper's signature as keyword-only,
+required unless the reference has a `default`. Optional references are never
+added.
 
 ## Bindings
 
