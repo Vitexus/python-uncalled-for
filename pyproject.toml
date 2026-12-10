@@ -1,10 +1,10 @@
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
+requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
 name = "uncalled-for"
-dynamic = ["version"]
+version = "0.4.0"
 description = "Async dependency injection for Python functions"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.11"
@@ -18,7 +18,6 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.15",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Typing :: Typed",
@@ -43,9 +42,6 @@ dev = [
 [project.urls]
 "Repository" = "https://github.com/chrisguidry/uncalled-for"
 "Bug Tracker" = "https://github.com/chrisguidry/uncalled-for/issues"
-
-[tool.hatch.version]
-source = "vcs"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/uncalled_for"]
