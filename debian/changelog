@@ -1,12 +1,19 @@
+python-uncalled-for (0.6.4) UNRELEASED; urgency=medium
+
+  * I can see everything
+
+ -- vitex <info@vitexsoftware.cz>  Fri, 11 Dec 2026 01:00:33 +0100
+
 python-uncalled-for (0.4.0-1) unstable; urgency=medium
 
+  [ Vítězslav Dvořák ]
   * Merge upstream 0.4.0: adds call-scoped CallArgument/Depends frame
     bindings (upstream #12).
   * Required by fastmcp 4.0.0b3, which raises its floor to
     uncalled-for >= 0.4.0. The archive previously carried only 0.3.2,
     which would have made the rebuilt python3-fastmcp uninstallable.
 
- -- Vítězslav Dvořák <info@vitexsoftware.cz>  Thu, 20 Aug 2026 18:46:37 +0200
+ -- vitex <info@vitexsoftware.cz>  Fri, 11 Dec 2026 01:00:05 +0100
 
 python-uncalled-for (0.3.2-1) unstable; urgency=low
 

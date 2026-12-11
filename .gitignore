@@ -12,3 +12,12 @@ htmlcov/
 .ruff_cache/
 .python-version
 .loq_cache
+.pybuild/
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/python3-uncalled-for.postinst.debhelper
+debian/python3-uncalled-for.prerm.debhelper
+debian/python3-uncalled-for.substvars
+debian/python3-uncalled-for/
+
